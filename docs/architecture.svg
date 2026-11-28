@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">ShopLedger architecture and order flow</title>
+  <desc id="desc">The browser posts orders through Express to the order router. Validation, pricing and Khata updates precede persistence. Printable invoices use the same pricing module.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#487286"/></marker>
+  </defs>
+  <style>
+    text{font:17px system-ui,sans-serif;fill:#183449}.title{font-size:38px;font-weight:750}.label{font-size:20px;font-weight:700}.box{fill:white;stroke:#b7cbd6;stroke-width:2}.shared{fill:#e7f7ee;stroke:#25885b}.edge{fill:none;stroke:#487286;stroke-width:2;marker-end:url(#arrow)}
+  </style>
+  <rect width="1200" height="800" fill="#f2f7f9"/>
+  <text x="50" y="67" class="title">ShopLedger · From cart to invoice</text>
+  <text x="50" y="101">Numbered steps trace order placement. Green boxes mark the shared pricing path.</text>
+  <g>
+    <rect class="box" x="50" y="140" width="300" height="92" rx="12"/>
+    <text x="70" y="178" class="label">1. public/</text><text x="70" y="207">POS sends POST /api/orders</text>
+    <rect class="box" x="450" y="140" width="300" height="92" rx="12"/>
+    <text x="470" y="178" class="label">2. server.js</text><text x="470" y="207">Express serves UI and mounts APIs</text>
+    <rect class="box" x="850" y="140" width="300" height="92" rx="12"/>
+    <text x="870" y="178" class="label">3. routes/orders.js</text><text x="870" y="207">Reads data, resolves cart items</text>
+    <path class="edge" d="M350 186H448"/><path class="edge" d="M750 186H848"/>
+    <path class="edge" d="M1000 232V268"/>
+    <rect class="box" x="850" y="270" width="300" height="96" rx="12"/>
+    <text x="870" y="304" class="label">4. Validate order</text><text x="870" y="334">inventory.js · coupons.js</text>
+    <path class="edge" d="M850 318H752"/>
+    <rect class="box shared" x="450" y="270" width="300" height="96" rx="12"/>
+    <text x="470" y="304" class="label">5. lib/pricing.js</text><text x="470" y="334">Uses tax.js and coupons.js</text>
+    <path class="edge" d="M450 318H352"/>
+    <rect class="box" x="50" y="270" width="300" height="96" rx="12"/>
+    <text x="70" y="304" class="label">6. Record order</text><text x="70" y="334">ledger.js · inventory.js · orders.js</text>
+    <path class="edge" d="M200 366V417"/>
+    <rect class="box" x="50" y="420" width="300" height="97" rx="12"/>
+    <text x="70" y="456" class="label">7. Persist</text><text x="70" y="486">store.js writes data/db.json</text>
+    <rect class="box shared" x="450" y="420" width="300" height="97" rx="12"/>
+    <text x="470" y="456" class="label">lib/invoice.js</text><text x="470" y="486">Printable invoice reuses pricing</text>
+    <path class="edge" d="M600 420V368"/>
+    <rect class="box" x="850" y="420" width="300" height="97" rx="12"/>
+    <text x="870" y="456" class="label">config.js</text><text x="870" y="486">Shop details, HSN slabs, coupons</text>
+    <rect class="box" x="50" y="576" width="1100" height="165" rx="12"/>
+    <text x="70" y="612" class="label">Other routes and support modules</text>
+    <text x="70" y="646">routes/products.js serves products and coupons. routes/customers.js serves Khata accounts and settlements.</text>
+    <text x="70" y="679">routes/reports.js serves the dashboard, cart preview, and reconciliation via lib/reports.js and lib/pricing.js.</text>
+    <text x="70" y="712">lib/dates.js handles dates for orders and settlements. server.js serves GET /orders/:id/invoice via lib/invoice.js.</text>
+  </g>
+</svg>
